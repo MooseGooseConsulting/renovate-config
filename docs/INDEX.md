@@ -11,10 +11,11 @@ Start here when navigating the Renovate config docs.
 | How to review shared preset vs repo-local coordination | `docs/rubrics/repository-coordination-rubric.md` |
 | How often to run reviews and what evidence to collect | `docs/workflows/renovate-review-cadence.md` |
 | Weekly execution policy, consumer sample and hosted verification | `docs/workflows/weekly-policy-verification.md` |
+| Private first-party GHCR access through the fleet job token | [Private GHCR access](ghcr-package-access.md) |
 | Agent-governed Renovate proposal | `docs/inspiration/agent-governed-renovate-change-agent.md` |
 | Detailed combinator, dead-dependency, and major-upgrade proposal | `docs/inspiration/renovate-as-combinator-and-dead-code-agent.md` |
 | Static subagent research archive | `docs/inspiration/subagents/README.md` |
-| Shared Renovate policy and runtime holds | `docs/plans/2026-11-17-renovate-policy.md` |
+| Shared Renovate policy and runtime holds | [Shared policy](shared-policy.md) |
 
 ## Inspiration Docs (non-authoritative — review by date in frontmatter)
 

@@ -1,6 +1,6 @@
 # Shared Renovate policy
 
-## Configuration change at a glance
+## Policy at a glance
 
 | Area | Policy |
 | --- | --- |

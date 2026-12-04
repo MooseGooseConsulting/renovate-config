@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Check registry credential scoping
+        run: node --test .github/renovate-diagnostic.test.cjs
       # The same Renovate image and release as the runner in renovate-diagnostic.yml. renovate.json
       # groups the two references, so Renovate bumps them in one PR.
       - name: Validate the presets
