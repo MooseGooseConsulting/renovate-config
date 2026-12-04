@@ -260,3 +260,5 @@ protection on `main` enforces the same PR flow remotely. Config validation runs 
 CI on every PR (`.github/workflows/validate.yml`), with the runner's pinned
 Renovate image; `.agents/skills/renovate-config/SKILL.md` has the command to run
 it locally.
+
+Private first-party GHCR images can use the fleet job's short-lived package-read credential. Grant the published package read access to this workflow repository as described in [private GHCR access](docs/ghcr-package-access.md).

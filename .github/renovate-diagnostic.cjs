@@ -46,6 +46,24 @@ const config = {
   dockerMaxPages: 10,
 };
 
+// Docker authentication probes /v2/ before looking up an image, so a package-path
+// matchHost misses some requests. Scope this rule to the registry and datasource;
+// GitHub's package Actions ACL limits which private packages this job can read.
+// These runtime values are provided by the workflow, never by consumer presets.
+const packageToken = process.env.RENOVATE_GHCR_READ_TOKEN;
+const packageUsername = process.env.RENOVATE_GHCR_READ_USERNAME;
+if (packageToken) {
+  if (!packageUsername) {
+    throw new Error("A GHCR read token requires its workflow actor username.");
+  }
+  config.hostRules = [{
+    hostType: "docker",
+    matchHost: "https://ghcr.io",
+    username: packageUsername,
+    password: packageToken,
+  }];
+}
+
 // A manual run-now bypasses time only, never PR caps, release age, or review.
 if (process.env.RENOVATE_DIAGNOSTIC_FORCE === "true") {
   config.force = { schedule: [], updateNotScheduled: true };

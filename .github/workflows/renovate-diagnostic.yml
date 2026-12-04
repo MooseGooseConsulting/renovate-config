@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: renovate-fleet
@@ -149,6 +150,10 @@ jobs:
           renovate-version: 44.236.4
         env:
           LOG_LEVEL: info
+          # The job token only reads packages granting this workflow repository Actions access.
+          # GitHub platform operations continue to use the separate token input above.
+          RENOVATE_GHCR_READ_TOKEN: ${{ github.token }}
+          RENOVATE_GHCR_READ_USERNAME: ${{ github.actor }}
           RENOVATE_TARGET_REPOSITORY: ${{ inputs.repository }}
           RENOVATE_DIAGNOSTIC_FORCE: ${{ inputs.unrestricted || false }}
           RENOVATE_PRESET_REF: ${{ inputs.dryRun && github.ref_name != github.event.repository.default_branch && github.ref_name || '' }}
