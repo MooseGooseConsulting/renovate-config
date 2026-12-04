@@ -134,10 +134,10 @@ ordinary self-hosted Renovate options; no Mend service is involved.
 - Hold Python and Go to their current major/minor line, and Node and .NET to
   their current major line; patch and digest updates remain eligible. Runtime
   migrations are deliberate changes, not routine Renovate proposals. See the
-  [shared policy](docs/plans/2026-11-17-renovate-policy.md) for coverage and
+  [shared policy](docs/shared-policy.md) for coverage and
   floating-tag limitations.
 
-This repository intentionally contains no secrets or host rules.
+The fleet workflow supplies registry credentials at runtime. See [private GHCR access](docs/ghcr-package-access.md).
 
 ## Execution and Weekly Cadence
 
