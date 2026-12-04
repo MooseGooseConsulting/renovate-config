@@ -1,0 +1,18 @@
+name: Verify the Renovate job can read Beast's private builder
+on:
+  push:
+    branches: [ci/beast-ghcr-read-probe]
+permissions:
+  packages: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect the pinned builder manifest with the fleet job token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools inspect ghcr.io/moosegooseconsulting/beast-lyrical-builder:noble-arm64-candidate@sha256:369c58d0ae7cfaefa2fa0f87433ff7dcb1479d05722be78f82d8731135315d4d
