@@ -147,7 +147,7 @@ jobs:
           # Docker Hub's image, so Renovate dates the runner's own updates (it reads no GHCR dates for this
           # image). renovate.json groups this pin with the validator image in validate.yml.
           renovate-image: docker.io/renovate/renovate
-          renovate-version: 44.236.4
+          renovate-version: 44.264.1
         env:
           LOG_LEVEL: info
           # The job token only reads packages granting this workflow repository Actions access.
