@@ -17,12 +17,12 @@ jobs:
       # The same Renovate image and release as the runner in renovate-diagnostic.yml. renovate.json
       # groups the two references, so Renovate bumps them in one PR.
       - name: Validate the presets
-        uses: docker://docker.io/renovate/renovate:44.236.4@sha256:c00542ee2c0ca5623fd9e98b3878ae175ddc7b6a695c7bd04aceba8a9b44d0e4
+        uses: docker://docker.io/renovate/renovate:45.1.0@sha256:1438b77f8ed338e64c7a8bf53d40724fb6229690bcd3a42264158b0768ba9aba
         with:
           entrypoint: /usr/local/sbin/renovate-config-validator
           args: --strict --no-global default.json frequent.json org-inherited-config.json renovate.json
       - name: Validate the runner configuration
-        uses: docker://docker.io/renovate/renovate:44.236.4@sha256:c00542ee2c0ca5623fd9e98b3878ae175ddc7b6a695c7bd04aceba8a9b44d0e4
+        uses: docker://docker.io/renovate/renovate:45.1.0@sha256:1438b77f8ed338e64c7a8bf53d40724fb6229690bcd3a42264158b0768ba9aba
         with:
           entrypoint: /usr/local/sbin/renovate-config-validator
           args: --strict .github/renovate-diagnostic.cjs
