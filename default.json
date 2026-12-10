@@ -1,17 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly grouped updates with separate TypeScript and ESLint tooling, deliberate runtime release lines, and review before every merge.",
+  "description": "Weekly grouped updates with automerge for non-major and security updates when CI passes; manual review for majors, TypeScript/ESLint stack, and Python/runtime updates.",
   "extends": [
     "config:best-practices",
     "group:allNonMajor"
   ],
   "timezone": "America/Chicago",
-  "dependencyDashboard": { "enabled": false },
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "addLabels": [
     "dependencies",
     "agent-review"
   ],
-  "prHeader": "Review required: check dependency impact and CI before merging. Routine updates are grouped into non-major, major, and TypeScript/ESLint stack PRs; security fixes are separate. Never push commits to Renovate branches: fix the default branch instead.",
+  "prHeader": "Non-major and security updates automerge once CI and branch checks pass; major updates, TypeScript/ESLint stack, and Python/runtime updates require manual review. Never push commits to Renovate branches: fix the default branch instead.",
   "reviewers": [
     "Coldaine"
   ],
@@ -78,53 +80,143 @@
     },
     {
       "description": "Owner rule (2026-11-17): isolate TypeScript and ESLint stack updates so plugin incompatibilities do not block other dependency upgrades.",
-      "matchDatasources": ["npm"],
-      "matchPackageNames": ["typescript", "eslint", "@eslint/**", "typescript-eslint", "@typescript-eslint/**", "eslint-plugin-*", "eslint-config-*", "@*/eslint-plugin", "@*/eslint-config", "@*/eslint-plugin-*", "@*/eslint-config-*"],
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "typescript",
+        "eslint",
+        "@eslint/**",
+        "typescript-eslint",
+        "@typescript-eslint/**",
+        "eslint-plugin-*",
+        "eslint-config-*",
+        "@*/eslint-plugin",
+        "@*/eslint-config",
+        "@*/eslint-plugin-*",
+        "@*/eslint-config-*"
+      ],
       "groupName": "TypeScript and ESLint stack",
       "groupSlug": "typescript-eslint-stack",
       "separateMajorMinor": false
     },
     {
       "description": "Owner rule (2026-11-17): find Python and Go patches separately so a newer minor release cannot hide security fixes in the current line.",
-      "matchDatasources": ["docker", "python-version", "golang-version", "github-tags", "github-releases"],
-      "matchPackageNames": ["/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/", "python/cpython", "containerbase/python-prebuild", "actions/python-versions", "go", "golang/go", "actions/go-versions"],
+      "matchDatasources": [
+        "docker",
+        "python-version",
+        "golang-version",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/",
+        "python/cpython",
+        "containerbase/python-prebuild",
+        "actions/python-versions",
+        "go",
+        "golang/go",
+        "actions/go-versions"
+      ],
       "separateMinorPatch": true
     },
     {
-      "description": "Owner rule (2026-11-17): reunite Python and Go patch candidates with the non-major group after selecting patches separately from minors.",
-      "matchDatasources": ["docker", "python-version", "golang-version", "github-tags", "github-releases"],
-      "matchPackageNames": ["/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/", "python/cpython", "containerbase/python-prebuild", "actions/python-versions", "go", "golang/go", "actions/go-versions"],
-      "matchUpdateTypes": ["patch"],
-      "group": { "branchTopic": "all-minor-patch" },
-      "groupName": "all non-major dependencies",
-      "groupSlug": "all-minor-patch"
+      "description": "Owner rule (2026-12-10): keep Python and Go patch candidates on a dedicated manual-review branch so they do not block routine non-major automerge PRs.",
+      "matchDatasources": [
+        "docker",
+        "python-version",
+        "golang-version",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/",
+        "python/cpython",
+        "containerbase/python-prebuild",
+        "actions/python-versions",
+        "go",
+        "golang/go",
+        "actions/go-versions"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "group": {
+        "branchTopic": "python-and-runtimes"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes"
     },
     {
       "description": "Owner rule (2026-11-17): Python minor and major releases are deliberate platform migrations; select patches in the current minor line instead.",
-      "matchDatasources": ["docker", "python-version", "github-tags", "github-releases"],
-      "matchPackageNames": ["/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?python$/", "python/cpython", "containerbase/python-prebuild", "actions/python-versions"],
-      "matchUpdateTypes": ["major", "minor"],
+      "matchDatasources": [
+        "docker",
+        "python-version",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?python$/",
+        "python/cpython",
+        "containerbase/python-prebuild",
+        "actions/python-versions"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
       "enabled": false
     },
     {
       "description": "Owner rule (2026-11-17): Node major releases are deliberate platform migrations; keep updates within the selected major line.",
-      "matchDatasources": ["docker", "node-version", "github-releases"],
-      "matchPackageNames": ["/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?node$/", "actions/node-versions"],
-      "matchUpdateTypes": ["major"],
+      "matchDatasources": [
+        "docker",
+        "node-version",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?node$/",
+        "actions/node-versions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "enabled": false
     },
     {
       "description": "Owner rule (2026-11-17): Go minor and major toolchain releases are deliberate platform migrations; select patches in the current minor line without restricting ordinary Go modules.",
-      "matchDatasources": ["docker", "golang-version", "github-tags", "github-releases"],
-      "matchPackageNames": ["/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?golang$/", "go", "golang/go", "actions/go-versions"],
-      "matchUpdateTypes": ["major", "minor"],
+      "matchDatasources": [
+        "docker",
+        "golang-version",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?golang$/",
+        "go",
+        "golang/go",
+        "actions/go-versions"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
       "enabled": false
     },
     {
       "description": "Owner rule (2026-11-17): .NET major SDK and runtime releases are deliberate platform migrations; keep the current major line without restricting NuGet libraries.",
-      "matchDatasources": ["docker", "dotnet-version"],
-      "matchPackageNames": ["dotnet-sdk", "dotnet-runtime", "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"],
-      "matchUpdateTypes": ["major"],
+      "matchDatasources": [
+        "docker",
+        "dotnet-version"
+      ],
+      "matchPackageNames": [
+        "dotnet-sdk",
+        "dotnet-runtime",
+        "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "enabled": false
     },
     {
@@ -185,7 +277,9 @@
     },
     {
       "description": "Owner rule (2026-11-17): Docker Hub tag dates can be unavailable beyond the tag-page limit; keep the four-day soak when dated but do not indefinitely hold undated Docker updates. GHCR images moved to custom.ghcr above keep their existing policy.",
-      "matchDatasources": ["docker"],
+      "matchDatasources": [
+        "docker"
+      ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
@@ -242,10 +336,107 @@
         "lockFileMaintenance"
       ],
       "enabled": false
+    },
+    {
+      "description": "Owner rule (2026-12-10): automerge non-major updates (minor, patch, digest, pin, pinDigest) once CI and branch rules pass. Explicitly overridden below for TypeScript/ESLint stack and Python/runtime updates.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "rebaseWhen": "auto"
+    },
+    {
+      "description": "Owner rule (2026-12-10): keep TypeScript and ESLint stack updates on manual review.",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "typescript",
+        "eslint",
+        "@eslint/**",
+        "typescript-eslint",
+        "@typescript-eslint/**",
+        "eslint-plugin-*",
+        "eslint-config-*",
+        "@*/eslint-plugin",
+        "@*/eslint-config",
+        "@*/eslint-plugin-*",
+        "@*/eslint-config-*"
+      ],
+      "automerge": false,
+      "rebaseWhen": "conflicted"
+    },
+    {
+      "description": "Owner rule (2026-12-10): never automerge Python, Node, Go, or .NET runtime updates.",
+      "matchDatasources": [
+        "docker",
+        "python-version",
+        "node-version",
+        "golang-version",
+        "dotnet-version",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|node|golang)$/",
+        "python/cpython",
+        "containerbase/python-prebuild",
+        "actions/python-versions",
+        "actions/node-versions",
+        "go",
+        "golang/go",
+        "actions/go-versions",
+        "dotnet-sdk",
+        "dotnet-runtime",
+        "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"
+      ],
+      "automerge": false,
+      "group": {
+        "branchTopic": "{{{groupSlug}}}"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
+    },
+    {
+      "description": "Owner rule (2026-12-10): never automerge Python package updates.",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "automerge": false,
+      "group": {
+        "branchTopic": "{{{groupSlug}}}"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
+    },
+    {
+      "description": "Owner rule (2026-12-10): never automerge updates managed by Python package managers.",
+      "matchManagers": [
+        "pep621",
+        "pip_requirements",
+        "pip_setup",
+        "pipenv",
+        "poetry",
+        "pyenv",
+        "setup-cfg"
+      ],
+      "automerge": false,
+      "group": {
+        "branchTopic": "{{{groupSlug}}}"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
     }
   ],
   "vulnerabilityAlerts": {
-    "prHeader": "Review required: check dependency impact and CI before merging. This is a security fix: it is not scheduled, not held for release age, and does not use or wait for the repository's five ordinary PR slots.",
+    "prHeader": "Security fix: not scheduled, not held for release age, and does not use the five ordinary PR slots. Non-major fixes automerge once CI passes, except Python, runtime, and TypeScript/ESLint updates which require manual review.",
     "addLabels": [
       "security",
       "dependencies",
@@ -256,5 +447,9 @@
     "prCreation": "immediate",
     "prConcurrentLimit": 0,
     "branchConcurrentLimit": 0
-  }
+  },
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "ignoreTests": false,
+  "assignAutomerge": true
 }
