@@ -346,7 +346,8 @@
         "pin",
         "pinDigest"
       ],
-      "automerge": true
+      "automerge": true,
+      "rebaseWhen": "auto"
     },
     {
       "description": "Owner rule (2026-12-10): keep TypeScript and ESLint stack updates on manual review.",
@@ -366,7 +367,8 @@
         "@*/eslint-plugin-*",
         "@*/eslint-config-*"
       ],
-      "automerge": false
+      "automerge": false,
+      "rebaseWhen": "conflicted"
     },
     {
       "description": "Owner rule (2026-12-10): never automerge Python, Node, Go, or .NET runtime updates.",
@@ -394,10 +396,11 @@
       ],
       "automerge": false,
       "group": {
-        "branchTopic": "python-and-runtimes"
+        "branchTopic": "{{{groupSlug}}}"
       },
       "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes"
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
     },
     {
       "description": "Owner rule (2026-12-10): never automerge Python package updates.",
@@ -406,10 +409,11 @@
       ],
       "automerge": false,
       "group": {
-        "branchTopic": "python-and-runtimes"
+        "branchTopic": "{{{groupSlug}}}"
       },
       "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes"
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
     },
     {
       "description": "Owner rule (2026-12-10): never automerge updates managed by Python package managers.",
@@ -424,10 +428,11 @@
       ],
       "automerge": false,
       "group": {
-        "branchTopic": "python-and-runtimes"
+        "branchTopic": "{{{groupSlug}}}"
       },
       "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes"
+      "groupSlug": "python-and-runtimes",
+      "rebaseWhen": "conflicted"
     }
   ],
   "vulnerabilityAlerts": {
