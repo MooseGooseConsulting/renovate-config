@@ -121,7 +121,7 @@
       "separateMinorPatch": true
     },
     {
-      "description": "Owner rule (2026-11-17): reunite Python and Go patch candidates with the non-major group after selecting patches separately from minors.",
+      "description": "Owner rule (2026-12-10): keep Python and Go patch candidates on a dedicated manual-review branch so they do not block routine non-major automerge PRs.",
       "matchDatasources": [
         "docker",
         "python-version",
@@ -142,10 +142,10 @@
         "patch"
       ],
       "group": {
-        "branchTopic": "all-minor-patch"
+        "branchTopic": "python-and-runtimes"
       },
-      "groupName": "all non-major dependencies",
-      "groupSlug": "all-minor-patch"
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes"
     },
     {
       "description": "Owner rule (2026-11-17): Python minor and major releases are deliberate platform migrations; select patches in the current minor line instead.",
@@ -392,14 +392,24 @@
         "dotnet-runtime",
         "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"
       ],
-      "automerge": false
+      "automerge": false,
+      "group": {
+        "branchTopic": "python-and-runtimes"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes"
     },
     {
       "description": "Owner rule (2026-12-10): never automerge Python package updates.",
       "matchDatasources": [
         "pypi"
       ],
-      "automerge": false
+      "automerge": false,
+      "group": {
+        "branchTopic": "python-and-runtimes"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes"
     },
     {
       "description": "Owner rule (2026-12-10): never automerge updates managed by Python package managers.",
@@ -412,11 +422,16 @@
         "pyenv",
         "setup-cfg"
       ],
-      "automerge": false
+      "automerge": false,
+      "group": {
+        "branchTopic": "python-and-runtimes"
+      },
+      "groupName": "Python and runtime updates",
+      "groupSlug": "python-and-runtimes"
     }
   ],
   "vulnerabilityAlerts": {
-    "prHeader": "Security fix: not scheduled, not held for release age, and does not use the five ordinary PR slots. Automerges once CI and branch checks pass (except Python/runtime updates).",
+    "prHeader": "Security fix: not scheduled, not held for release age, and does not use the five ordinary PR slots. Non-major fixes automerge once CI passes, except Python, runtime, and TypeScript/ESLint updates which require manual review.",
     "addLabels": [
       "security",
       "dependencies",
@@ -426,10 +441,10 @@
     "minimumReleaseAge": null,
     "prCreation": "immediate",
     "prConcurrentLimit": 0,
-    "branchConcurrentLimit": 0,
-    "automerge": true
+    "branchConcurrentLimit": 0
   },
   "automergeType": "pr",
   "platformAutomerge": true,
-  "ignoreTests": false
+  "ignoreTests": false,
+  "assignAutomerge": true
 }
