@@ -142,7 +142,7 @@
         "patch"
       ],
       "group": {
-        "branchTopic": "python-and-runtimes"
+        "branchTopic": "{{{groupSlug}}}"
       },
       "groupName": "Python and runtime updates",
       "groupSlug": "python-and-runtimes"
