@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly grouped updates with automerge for non-major and security updates when CI passes; manual review for majors, TypeScript/ESLint stack, and Python/runtime updates.",
+  "description": "Weekly grouped updates with auto-merge for routine non-major changes, including runtime patches, pins and image digests. Majors, runtime minor upgrades and the TypeScript/ESLint stack require manual review.",
   "extends": [
     "config:best-practices",
     "group:allNonMajor"
@@ -13,7 +13,7 @@
     "dependencies",
     "agent-review"
   ],
-  "prHeader": "Non-major and security updates automerge once CI and branch checks pass; major updates, TypeScript/ESLint stack, and Python/runtime updates require manual review. Never push commits to Renovate branches: fix the default branch instead.",
+  "prHeader": "Routine non-major updates, runtime patches, pins and image digests qualify for auto-merge on a later Renovate run after passing checks and required reviews. Review majors, runtime minor upgrades and the TypeScript/ESLint stack manually. Never push to Renovate branches. Fix the default branch instead.",
   "reviewers": [
     "Coldaine"
   ],
@@ -61,7 +61,7 @@
   },
   "packageRules": [
     {
-      "description": "group:allNonMajor (extends) puts every minor and patch update into one weekly 'all non-major dependencies' PR. This adds digest, pin and pinDigest updates to the same PR (same groupName and groupSlug). Lock-file maintenance is disabled (see lockFileMaintenance), so there are two total PRs per repository. Majors are matched by the next rule. Later consumer group rules take precedence.",
+      "description": "Group routine digest and pin updates with non-major libraries. Runtime maintenance and the TypeScript/ESLint stack have separate groups.",
       "matchUpdateTypes": [
         "digest",
         "pin",
@@ -71,7 +71,7 @@
       "groupSlug": "all-minor-patch"
     },
     {
-      "description": "Put every major upgrade into one weekly 'all major dependencies' PR, separate from the non-major group. Related-package majors (Prisma CLI/client, monorepos) are folded into this single major PR instead of their own branches. Consumer group rules come later and take precedence. Never automerge (top-level).",
+      "description": "Group library and tool majors for manual review. Consumer grouping rules can override this default.",
       "matchUpdateTypes": [
         "major"
       ],
@@ -101,51 +101,35 @@
       "separateMajorMinor": false
     },
     {
-      "description": "Owner rule (2026-11-17): find Python and Go patches separately so a newer minor release cannot hide security fixes in the current line.",
+      "description": "Keep runtime maintenance separate from library updates. Select patches independently so a newer minor cannot hide them.",
       "matchDatasources": [
         "docker",
         "python-version",
+        "node-version",
         "golang-version",
+        "dotnet-version",
         "github-tags",
         "github-releases"
       ],
       "matchPackageNames": [
-        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/",
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|node|golang)$/",
         "python/cpython",
         "containerbase/python-prebuild",
         "actions/python-versions",
+        "actions/node-versions",
         "go",
         "golang/go",
-        "actions/go-versions"
-      ],
-      "separateMinorPatch": true
-    },
-    {
-      "description": "Owner rule (2026-12-10): keep Python and Go patch candidates on a dedicated manual-review branch so they do not block routine non-major automerge PRs.",
-      "matchDatasources": [
-        "docker",
-        "python-version",
-        "golang-version",
-        "github-tags",
-        "github-releases"
-      ],
-      "matchPackageNames": [
-        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\/)?(?:library\\/)?(?:python|golang)$/",
-        "python/cpython",
-        "containerbase/python-prebuild",
-        "actions/python-versions",
-        "go",
-        "golang/go",
-        "actions/go-versions"
-      ],
-      "matchUpdateTypes": [
-        "patch"
+        "actions/go-versions",
+        "dotnet-sdk",
+        "dotnet-runtime",
+        "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"
       ],
       "group": {
         "branchTopic": "{{{groupSlug}}}"
       },
-      "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes"
+      "groupName": "runtime patches and digests",
+      "groupSlug": "runtime-maintenance",
+      "separateMinorPatch": true
     },
     {
       "description": "Owner rule (2026-11-17): Python minor and major releases are deliberate platform migrations; select patches in the current minor line instead.",
@@ -338,7 +322,7 @@
       "enabled": false
     },
     {
-      "description": "Owner rule (2026-12-10): automerge non-major updates (minor, patch, digest, pin, pinDigest) once CI and branch rules pass. Explicitly overridden below for TypeScript/ESLint stack and Python/runtime updates.",
+      "description": "Auto-merge routine non-major dependencies, including Python libraries, subject to the manual exceptions below.",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -371,7 +355,7 @@
       "rebaseWhen": "conflicted"
     },
     {
-      "description": "Owner rule (2026-12-10): never automerge Python, Node, Go, or .NET runtime updates.",
+      "description": "Keep runtime migrations on a separate manual branch even when a patch or digest is available.",
       "matchDatasources": [
         "docker",
         "python-version",
@@ -394,49 +378,18 @@
         "dotnet-runtime",
         "/^mcr\\.microsoft\\.com\\/dotnet\\/(?:sdk|runtime|runtime-deps|aspnet)$/"
       ],
-      "automerge": false,
-      "group": {
-        "branchTopic": "{{{groupSlug}}}"
-      },
-      "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes",
-      "rebaseWhen": "conflicted"
-    },
-    {
-      "description": "Owner rule (2026-12-10): never automerge Python package updates.",
-      "matchDatasources": [
-        "pypi"
+      "matchUpdateTypes": [
+        "minor",
+        "major"
       ],
+      "groupName": "runtime upgrades",
+      "groupSlug": "runtime-upgrades",
       "automerge": false,
-      "group": {
-        "branchTopic": "{{{groupSlug}}}"
-      },
-      "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes",
-      "rebaseWhen": "conflicted"
-    },
-    {
-      "description": "Owner rule (2026-12-10): never automerge updates managed by Python package managers.",
-      "matchManagers": [
-        "pep621",
-        "pip_requirements",
-        "pip_setup",
-        "pipenv",
-        "poetry",
-        "pyenv",
-        "setup-cfg"
-      ],
-      "automerge": false,
-      "group": {
-        "branchTopic": "{{{groupSlug}}}"
-      },
-      "groupName": "Python and runtime updates",
-      "groupSlug": "python-and-runtimes",
       "rebaseWhen": "conflicted"
     }
   ],
   "vulnerabilityAlerts": {
-    "prHeader": "Security fix: not scheduled, not held for release age, and does not use the five ordinary PR slots. Non-major fixes automerge once CI passes, except Python, runtime, and TypeScript/ESLint updates which require manual review.",
+    "prHeader": "Security fix with expedited scheduling. The same merge policy applies as for routine updates. Review majors, runtime minor upgrades and the TypeScript/ESLint stack manually.",
     "addLabels": [
       "security",
       "dependencies",
@@ -449,7 +402,7 @@
     "branchConcurrentLimit": 0
   },
   "automergeType": "pr",
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "ignoreTests": false,
   "assignAutomerge": true
 }
