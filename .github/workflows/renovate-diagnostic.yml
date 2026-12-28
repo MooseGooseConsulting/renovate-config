@@ -71,7 +71,7 @@ jobs:
       - name: Create GitHub App token
         if: steps.auth.outputs.mode == 'app'
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
           # v3 accepts client-id (preferred) or legacy app-id. Secret is the App Client ID.
           # owner without repositories = all repos in the owner's App installation.
@@ -140,7 +140,7 @@ jobs:
         run: echo "RENOVATE_DRY_RUN=full" >> "$GITHUB_ENV"
 
       - name: Self-hosted Renovate (fleet)
-        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
+        uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
         with:
           configurationFile: .github/renovate-diagnostic.cjs
           token: ${{ steps.app-token.outputs.token || secrets.RENOVATE_TOKEN }}
