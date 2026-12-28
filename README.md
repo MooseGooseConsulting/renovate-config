@@ -66,8 +66,8 @@ ordinary self-hosted Renovate options; no Mend service is involved.
 - Never push commits to `renovate/` branches. Fix the default branch instead so
   Renovate retains ownership of its PRs.
 - Extend Renovate's `config:best-practices` preset as the base policy.
-- Open PRs when branches are ready so pull-request-only CI can run; review CI
-  before merging. Release-age filtering applies to every consumer (below).
+- Open PRs when branches are ready so CI can run. Configure required checks
+  in repository rules. Release-age filtering applies to every consumer (below).
 - Keep at most five ordinary Renovate branches and PRs active per repository.
   Security-fix branches and PRs are not capped. Renovate counts them apart
   from the five ordinary slots and processes them before any other branch.
@@ -159,8 +159,8 @@ The runner supplies the shared preset centrally, including for repositories
 without config files. Existing local config still participates in Renovate's
 normal merging rules and can supply custom managers, dependency constraints, or
 `enabled: false` to opt out. Active forks are included; archived repositories
-retain native skip behavior. Enrollment does not merge dependency upgrades or
-disable another updater.
+retain native skip behavior. Enrolled repositories inherit the merge policy unless they override it.
+Enrollment leaves other updaters enabled.
 Access is limited to repositories the runner credential can see.
 The current cross-owner PAT is preferred when present. The optional App-token
 path is scoped to one installation owner and only allowed for manually targeted
@@ -187,11 +187,10 @@ merged; it uses standard hosted runners and follows the shared preset like every
 setup PR merged. Dependency PRs remain subject to normal CI and review requirements.
 
 The five-PR limit is per repository, not per organization and not five new PRs
-every week. The non-major, major and TypeScript/ESLint stack groups share those
-slots. If all five are occupied, other updates queue; with `updateNotScheduled:
+every week. Runtime, library and TypeScript/ESLint groups share those slots. If all five are occupied, other updates queue; with `updateNotScheduled:
 false`, new routine branches and ordinary branch updates wait for Monday.
 Inspect runner logs for queued updates. There is no additional one-PR-per-hour throttle. Security fixes bypass
-the schedule, the release-age soak and both caps, but still require review.
+the schedule, the release-age soak and both caps. Normal merge rules apply.
 Previously opened PRs are not closed merely to bring an existing queue under the
 cap.
 
@@ -209,7 +208,7 @@ PR moves both.
 
 For an immediate run, dispatch the workflow with `dryRun=false` and
 `unrestricted=true`. Despite the legacy input name, this bypasses **time only**,
-not caps, release-age rules or review. Set `repository` to one full repository
+while preserving caps, release-age rules and repository protections. Set `repository` to one full repository
 name or leave it blank to discover both owners. Dry runs from a feature
 branch automatically resolve that branch's proposed preset, rather than testing
 the old preset on main. Native Renovate logs are the execution evidence.
