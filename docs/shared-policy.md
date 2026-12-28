@@ -6,10 +6,10 @@
 | --- | --- |
 | Base | Keep `config:best-practices`; disable the Dependency Dashboard explicitly. |
 | Routine groups | Stable `all non-major dependencies` and `all major dependencies` groups; isolate TypeScript and ESLint stack into `TypeScript and ESLint stack`. Ordinary library and tool majors remain enabled. |
-| Runtime release lines | Hold Python and Go within the current major/minor, and Node and .NET within the current major. Python and Go patch candidates are selected separately from minors and then grouped with other non-major updates. |
+| Runtime release lines | Hold Python and Go within the current major/minor, and Node and .NET within the current major. Group runtime maintenance separately from minor upgrades. |
 | Cadence | Monday in `America/Chicago`; `github>MooseGooseConsulting/renovate-config:frequent` opts into daily updates. |
-| Security | GitHub vulnerability-fix PRs remain separate, immediate, uncapped and subject to review. |
-| Safety | Keep the four-day release-age policy and existing exceptions; never automerge. |
+| Security | GitHub vulnerability-fix PRs remain separate, immediate, uncapped and subject to the same merge rules. |
+| Safety | Keep the four-day release-age policy and existing exceptions. GitHub enforces repository rules on auto-merge. |
 
 ## Rules
 
@@ -17,7 +17,9 @@
 - Renovate PRs are the inbox. The dashboard is disabled; inspect runner logs and GitHub Security alerts for held updates and vulnerabilities.
 - Group TypeScript, ESLint, `@eslint/*`, `typescript-eslint`, `@typescript-eslint/*`, and ESLint plugins/config packages separately from other major and non-major work. A broken lint stack should not block the main major group.
 - Keep language runtime migrations deliberate: Python `3.13 → 3.15`, Go `1.24 → 1.25`, Node `24 → 26`, and .NET `10 → 11` are not routine Renovate updates. The rules target recognized runtime sources, including official Docker images, runtime version files, asdf/mise tools, supported setup-action inputs, Python `requires-python`, npm Node engines, Go module directives, and .NET `global.json` SDKs. Ordinary Go, npm, PyPI and NuGet libraries retain major updates.
-- Python and Go use `separateMinorPatch` to preserve patch candidates when a newer minor exists; their patch branch topic is set to the non-major group so the updates share its branch.
+- Auto-merge routine library minors, patches, digests and pins, including PyPI libraries. Major releases and the TypeScript/ESLint group require manual review.
+- Use `separateMinorPatch` for Python, Go, Node and .NET runtimes. Runtime patches, digests and pins can auto-merge in `runtime-maintenance`. Allowed runtime minor upgrades go to the manual `runtime-upgrades` group. Disabled release lines remain disabled.
+- Require the relevant CI jobs in GitHub branch rules. [Platform auto-merge](https://docs.renovatebot.com/configuration-options/#platformautomerge) waits for required checks and review protections. Optional jobs alone cannot block a merge. Consumers can narrow eligibility locally with later package rules.
 - Docker tags such as `python:3.13-slim` have minor-version semantics and may move behind a tag. A versioned tag plus digest makes the selected image reproducible; an unversioned or floating tag can move independently of these version filters. Hardcoded script versions, custom images, unsupported aliases, workflow matrices and unrecognized variables are not automatically covered.
 - Docker updates without release timestamps are not held indefinitely; dated Docker updates still wait four days. npm, PyPI and the custom GHCR datasource retain their existing age policies.
 - Runtime security updates that require a new release line must be handled deliberately. Security PRs are not grouped with routine updates and may exceed the ordinary PR limit. Standalone lock-file maintenance is disabled; lockfiles are refreshed with dependency updates where supported.

@@ -96,12 +96,15 @@ ordinary self-hosted Renovate options; no Mend service is involved.
 - Request `@Coldaine` review on Renovate PRs.
 - Group routine updates into one non-major PR and one major PR. TypeScript and
   ESLint core, plugins and configurations have a separate stack group so
-  compatibility failures do not block other major upgrades. Pin and digest
+  compatibility failures do not block other major upgrades. Runtime maintenance has its own group. Other pin and digest
   updates join the non-major group. Standalone lock-file maintenance is disabled;
   consumer grouping rules and native replacements can create additional branches.
 - Extend `github>MooseGooseConsulting/renovate-config:frequent` after the default
   preset to opt into daily routine updates instead of Monday-only updates.
-- Never automatically merge updates, including majors and security fixes.
+- Auto-merge routine non-major library updates, including Python packages, and
+  runtime patches and digest refreshes through GitHub. Keep majors, runtime
+  minor upgrades and the TypeScript/ESLint stack under manual review. The same
+  rules apply to security fixes. See the [merge policy](docs/shared-policy.md).
 - Let vulnerability-fix PRs bypass ordinary scheduling, release-age delays and
   both caps. They come from GitHub Dependabot alerts, so a repository without
   Dependabot alerts turned on gets none.
