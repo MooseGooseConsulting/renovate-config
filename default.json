@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly grouped updates with auto-merge for routine non-major changes, including runtime patches and image digests. Majors, runtime minor upgrades and the TypeScript/ESLint stack require manual review.",
+  "description": "Weekly grouped updates with auto-merge for routine non-major changes, including runtime patches, pins and image digests. Majors, runtime minor upgrades and the TypeScript/ESLint stack require manual review.",
   "extends": [
     "config:best-practices",
     "group:allNonMajor"
@@ -13,7 +13,7 @@
     "dependencies",
     "agent-review"
   ],
-  "prHeader": "Routine non-major updates, runtime patches and image digests qualify for auto-merge under the repository’s required checks. Review majors, runtime minor upgrades and the TypeScript/ESLint stack manually. Never push to Renovate branches. Fix the default branch instead.",
+  "prHeader": "Routine non-major updates, runtime patches, pins and image digests qualify for auto-merge on a later Renovate run after passing checks and required reviews. Review majors, runtime minor upgrades and the TypeScript/ESLint stack manually. Never push to Renovate branches. Fix the default branch instead.",
   "reviewers": [
     "Coldaine"
   ],
@@ -402,7 +402,7 @@
     "branchConcurrentLimit": 0
   },
   "automergeType": "pr",
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "ignoreTests": false,
   "assignAutomerge": true
 }
