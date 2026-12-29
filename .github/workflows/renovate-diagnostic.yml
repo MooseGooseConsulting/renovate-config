@@ -15,8 +15,15 @@ name: Renovate
 
 on:
   schedule:
-    # 05:17 CDT / 04:17 CST. The all-day Monday window tolerates runner delays.
-    - cron: "17 10 * * *"
+    # Tue-Sun: single daily run for security-fix PRs (ordinary updates are Monday-only).
+    - cron: "17 10 * * 0,2-6"
+    # Monday: 5 staggered shards spaced 2 hours apart (08:17 to 16:17 UTC, 8-hour span)
+    # to spread PR creation and CI load instead of hitting every repo at once.
+    - cron: "17 8 * * 1"
+    - cron: "17 10 * * 1"
+    - cron: "17 12 * * 1"
+    - cron: "17 14 * * 1"
+    - cron: "17 16 * * 1"
   workflow_dispatch:
     inputs:
       dryRun:
@@ -37,7 +44,7 @@ permissions:
   packages: read
 
 concurrency:
-  group: renovate-fleet
+  group: renovate-fleet-${{ github.event.schedule || 'manual' }}
   cancel-in-progress: false
 
 jobs:
@@ -157,3 +164,4 @@ jobs:
           RENOVATE_TARGET_REPOSITORY: ${{ inputs.repository }}
           RENOVATE_DIAGNOSTIC_FORCE: ${{ inputs.unrestricted || false }}
           RENOVATE_PRESET_REF: ${{ inputs.dryRun && github.ref_name != github.event.repository.default_branch && github.ref_name || '' }}
+          RENOVATE_DIAGNOSTIC_SCHEDULE: ${{ github.event.schedule }}
