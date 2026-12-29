@@ -131,11 +131,6 @@ ordinary self-hosted Renovate options; no Mend service is involved.
   check that a repository carries its setting; without it, lock-file regeneration
   for those managers is not soaked. Standalone lock-file maintenance is disabled;
   lockfiles are refreshed with grouped dependency updates.
-- Do not digest-pin first-party codeOps workflow or action branch refs: its `prod`
-  branch is a centrally promoted delivery channel. This exception is shared
-  because the same pinning occurred across several consumers; it does not
-  disable other update handling or migrate existing `@main` callers. See the
-  [architecture evidence](docs/architecture.md#architectural-invariants).
 - Hold Python and Go to their current major/minor line, and Node and .NET to
   their current major line; patch and digest updates remain eligible. Runtime
   migrations are deliberate changes, not routine Renovate proposals. See the
