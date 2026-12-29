@@ -17,12 +17,13 @@ on:
   schedule:
     # Tue-Sun: single daily run for security-fix PRs (ordinary updates are Monday-only).
     - cron: "17 10 * * 0,2-6"
-    # Monday: 4 staggered shards spaced 1 hour apart (10:17, 11:17, 12:17, 13:17 UTC)
-    # to spread PR creation and CI load across ~4 hours instead of hitting every repo at once.
+    # Monday: 5 staggered shards spaced 2 hours apart (08:17 to 16:17 UTC, 8-hour span)
+    # to spread PR creation and CI load instead of hitting every repo at once.
+    - cron: "17 8 * * 1"
     - cron: "17 10 * * 1"
-    - cron: "17 11 * * 1"
     - cron: "17 12 * * 1"
-    - cron: "17 13 * * 1"
+    - cron: "17 14 * * 1"
+    - cron: "17 16 * * 1"
   workflow_dispatch:
     inputs:
       dryRun:

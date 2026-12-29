@@ -28,13 +28,14 @@ const excludedRepositories = [
   "MooseGooseConsulting/tidbyt-agent-gateway",
 ];
 
-// Monday runs are split across 4 hourly shards (10:17, 11:17, 12:17, 13:17 UTC)
-// to spread PR creation and CI load across ~4 hours instead of hitting every repo at once.
+// Monday runs are split across 5 shards spaced 2 hours apart (08:17 to 16:17 UTC, 8-hour span)
+// to spread PR creation and CI load instead of hitting every repo at once.
 const mondayShards = {
-  "17 10 * * 1": "[0-9a-e]*",
-  "17 11 * * 1": "[f-l]*",
-  "17 12 * * 1": "[m-r]*",
-  "17 13 * * 1": "[s-z_.-]*",
+  "17 8 * * 1": "[0-9a-d]*",
+  "17 10 * * 1": "[e-i]*",
+  "17 12 * * 1": "[j-n]*",
+  "17 14 * * 1": "[o-s]*",
+  "17 16 * * 1": "[t-z_.-]*",
 };
 const schedule = process.env.RENOVATE_DIAGNOSTIC_SCHEDULE || "";
 const shardGlob = mondayShards[schedule];
