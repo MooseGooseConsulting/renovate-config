@@ -211,16 +211,6 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "Preserve first-party codeOps workflow and action branch refs without digest pinning; retain other update handling",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchPackageNames": [
-        "MooseGooseConsulting/coldaine-codeOps"
-      ],
-      "pinDigests": false
-    },
-    {
       "description": "Owner rule (2026-10-21): every major, minor and patch update (including npm range bumps and lock-file-only updates, which are flags on those) and every digest update waits 4 days after publication before Renovate raises it, in every consumer. timestamp-required (Renovate's default since v42, stated so any consumer override is explicit) also holds an update whose release date is missing, which is right for sources that publish dates: npm, PyPI, crates.io, GitHub releases and tags, Docker Hub, and third-party GHCR images (custom.ghcr, below). Sources that publish no dates are switched to timestamp-optional by the three 'undated sources' rules below (owner, 2026-10-22: no permanent holds), so their updates come as ordinary PRs. Pin, pinDigest, replacement, lockFileMaintenance and rollback updates carry no release date and are not held. Vulnerability-fix PRs bypass this through vulnerabilityAlerts. See docs/decisions/0001-fleet-release-age-soak.md.",
       "matchUpdateTypes": [
         "major",
