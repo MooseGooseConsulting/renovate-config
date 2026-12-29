@@ -163,4 +163,4 @@ jobs:
           RENOVATE_TARGET_REPOSITORY: ${{ inputs.repository }}
           RENOVATE_DIAGNOSTIC_FORCE: ${{ inputs.unrestricted || false }}
           RENOVATE_PRESET_REF: ${{ inputs.dryRun && github.ref_name != github.event.repository.default_branch && github.ref_name || '' }}
-          DIAGNOSTIC_SCHEDULE: ${{ github.event.schedule }}
+          RENOVATE_DIAGNOSTIC_SCHEDULE: ${{ github.event.schedule }}

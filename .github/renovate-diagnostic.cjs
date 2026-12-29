@@ -36,7 +36,7 @@ const mondayShards = {
   "17 12 * * 1": "[m-r]*",
   "17 13 * * 1": "[s-z_.-]*",
 };
-const schedule = process.env.DIAGNOSTIC_SCHEDULE || "";
+const schedule = process.env.RENOVATE_DIAGNOSTIC_SCHEDULE || "";
 const shardGlob = mondayShards[schedule];
 const ownerPatterns = shardGlob
   ? [`MooseGooseConsulting/${shardGlob}`, `Coldaine/${shardGlob}`]
