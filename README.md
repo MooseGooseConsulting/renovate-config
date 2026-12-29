@@ -143,9 +143,11 @@ The fleet workflow supplies registry credentials at runtime. See [private GHCR a
 
 The existing self-hosted [workflow](.github/workflows/renovate-diagnostic.yml)
 discovers `MooseGooseConsulting/*` and `Coldaine/*` using its existing GitHub credentials. It runs
-daily at 10:17 UTC to raise security-fix PRs from Dependabot alerts (on for every
+daily at 10:17 UTC on Tuesday through Sunday to raise security-fix PRs from Dependabot alerts (on for every
 discovered repository as of October 21, 2026; a repository created later needs
-them turned on); `default.json` permits ordinary updates all day Monday in
+them turned on), and across four hourly Monday shards (10:17, 11:17, 12:17, and 13:17 UTC,
+grouped alphabetically 0–9/A–E, F–L, M–R, S–Z/_.-) to spread PR creation and CI load
+over ~4 hours; `default.json` permits ordinary updates all day Monday in
 `America/Chicago`. The full-day window tolerates
 GitHub scheduled-run delays and daylight-saving changes. A schedule in a preset
 does not itself start Renovate: the GitHub workflow is the executor. Lockfile

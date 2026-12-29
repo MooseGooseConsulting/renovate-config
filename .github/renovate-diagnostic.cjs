@@ -28,6 +28,20 @@ const excludedRepositories = [
   "MooseGooseConsulting/tidbyt-agent-gateway",
 ];
 
+// Monday runs are split across 4 hourly shards (10:17, 11:17, 12:17, 13:17 UTC)
+// to spread PR creation and CI load across ~4 hours instead of hitting every repo at once.
+const mondayShards = {
+  "17 10 * * 1": "[0-9a-e]*",
+  "17 11 * * 1": "[f-l]*",
+  "17 12 * * 1": "[m-r]*",
+  "17 13 * * 1": "[s-z_.-]*",
+};
+const schedule = process.env.DIAGNOSTIC_SCHEDULE || "";
+const shardGlob = mondayShards[schedule];
+const ownerPatterns = shardGlob
+  ? [`MooseGooseConsulting/${shardGlob}`, `Coldaine/${shardGlob}`]
+  : ["MooseGooseConsulting/*", "Coldaine/*"];
+
 const config = {
   platform: "github",
   extends: [preset],
@@ -38,7 +52,7 @@ const config = {
   // (Renovate's matchRegexOrGlobList; globs match case-insensitively).
   autodiscoverFilter: target
     ? [target]
-    : ["MooseGooseConsulting/*", "Coldaine/*", ...excludedRepositories.map((repo) => `!${repo}`)],
+    : [...ownerPatterns, ...excludedRepositories.map((repo) => `!${repo}`)],
   forkProcessing: "enabled",
   // Docker Hub refuses anonymous tag pagination past page 10 (renovatebot/renovate#46925). When
   // that happens Renovate drops every timestamp it fetched, and the release-age soak in
